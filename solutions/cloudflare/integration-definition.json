@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "CloudFlare Team Access",
+  "entity_id_name": "Cloudflare Account ID",
+  "config_schema": [
+    {
+      "key": "api_token",
+      "type": "secret",
+      "required": true,
+      "description": "Account-owned Cloudflare API token with Account Settings Read/Write or SCIM Provisioning for member management"
+    }
+  ],
+  "portable": {
+    "includes_credentials": false,
+    "includes_mappings": false
+  }
+}

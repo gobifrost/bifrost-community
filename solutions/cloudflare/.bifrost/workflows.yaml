@@ -1,0 +1,67 @@
+workflows:
+  6d55effb-7fbd-4b6e-8e0e-17414c7bc76b:
+    id: 6d55effb-7fbd-4b6e-8e0e-17414c7bc76b
+    name: 'CloudFlare: Audit Team Access'
+    path: functions/audit.py
+    function_name: audit_cloudflare_team_access
+    type: workflow
+    access_level: role_based
+    roles: []
+    endpoint_enabled: false
+    public_endpoint: false
+    timeout_seconds: 180
+    description: Read-only comparison of active HaloPSA technicians and managed customer grants against one mapped Cloudflare account's members and roles.
+    category: CloudFlare
+    tags: [cloudflare, identity, team, access, read-only]
+    requested_permissions:
+      mode: restricted
+      grants:
+        - permission: configs.read
+        - permission: integrations.read
+        - permission: organizations.read
+        - permission: secrets.read
+        - permission: tables.read
+  d49abde9-d190-4635-8498-e575a3baec6d:
+    id: d49abde9-d190-4635-8498-e575a3baec6d
+    name: 'CloudFlare: Sync Team Access'
+    path: functions/sync.py
+    function_name: sync_cloudflare_team_access
+    type: workflow
+    access_level: role_based
+    roles: []
+    endpoint_enabled: false
+    public_endpoint: false
+    timeout_seconds: 300
+    description: Preview or apply invitation, role-policy update and managed-member removal for one mapped Cloudflare account from HaloPSA technicians and grants.
+    category: CloudFlare
+    tags: [cloudflare, identity, team, access, reconcile]
+    requested_permissions:
+      mode: restricted
+      grants:
+        - permission: configs.read
+        - permission: integrations.read
+        - permission: organizations.read
+        - permission: secrets.read
+        - permission: tables.readwrite
+  db4734d0-8af7-4f5c-8365-def835dec944:
+    id: db4734d0-8af7-4f5c-8365-def835dec944
+    name: 'CloudFlare: Set Team Grant'
+    path: functions/grants.py
+    function_name: set_cloudflare_team_grant
+    type: workflow
+    access_level: role_based
+    roles: []
+    endpoint_enabled: false
+    public_endpoint: false
+    timeout_seconds: 60
+    description: Preview or save one customer-account grant from Halo team role presets or explicit roles; revoke with enabled=false.
+    category: CloudFlare
+    tags: [cloudflare, identity, team, access, grant]
+    requested_permissions:
+      mode: restricted
+      grants:
+        - permission: configs.read
+        - permission: integrations.read
+        - permission: organizations.read
+        - permission: secrets.read
+        - permission: tables.readwrite

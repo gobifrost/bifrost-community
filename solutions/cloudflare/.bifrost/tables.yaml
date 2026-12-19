@@ -1,0 +1,78 @@
+tables:
+  0ea7de7d-cbaf-426e-88eb-bf04169f139a:
+    id: 0ea7de7d-cbaf-426e-88eb-bf04169f139a
+    name: cloudflare_team_grants
+    description: Desired customer-account Cloudflare membership grants for active HaloPSA technicians.
+    schema:
+      columns:
+        - name: organization_id
+          type: string
+          required: true
+        - name: email
+          type: string
+          required: true
+        - name: role_mode
+          type: string
+        - name: role_names
+          type: json
+          required: true
+        - name: enabled
+          type: boolean
+          required: true
+        - name: updated_at
+          type: datetime
+          required: true
+        - name: updated_by
+          type: string
+    policies:
+      - name: admin_bypass
+        description: Platform administrators and full-access workflow runs own the grants table.
+        actions: [read, create, update, delete]
+        when:
+          user: is_platform_admin
+  bd0877d5-15ee-4080-95f7-339b19f78e8c:
+    id: bd0877d5-15ee-4080-95f7-339b19f78e8c
+    name: cloudflare_team_memberships
+    description: Ledger of Cloudflare account memberships Bifrost created or adopted, used for safe deprovisioning and audit.
+    schema:
+      columns:
+        - name: organization_id
+          type: string
+          required: true
+        - name: account_id
+          type: string
+          required: true
+        - name: email
+          type: string
+          required: true
+        - name: member_id
+          type: string
+          required: true
+        - name: halo_agent_id
+          type: integer
+        - name: display_name
+          type: string
+        - name: role_names
+          type: json
+          required: true
+        - name: status
+          type: string
+          required: true
+        - name: first_managed_at
+          type: datetime
+          required: true
+        - name: updated_at
+          type: datetime
+          required: true
+        - name: removed_at
+          type: datetime
+        - name: last_action
+          type: string
+        - name: last_run_id
+          type: string
+    policies:
+      - name: admin_bypass
+        description: Platform administrators and full-access workflow runs own the managed-membership ledger.
+        actions: [read, create, update, delete]
+        when:
+          user: is_platform_admin

@@ -39,6 +39,8 @@ Add a table entry with the solution's name, a short description, and links to it
 
 The code in this repository contains modules, AI agents, workflows, and apps to adapt to your own workspace. Use an AI agent with the Bifrost skill to port the pieces you need and configure them for your environment.
 
+**Cloudflare Team Access** — A Solution for reconciling active HaloPSA technicians into least-privilege Cloudflare customer-account memberships using configurable Halo team role presets. See [solutions/cloudflare](solutions/cloudflare/README.md).
+
 ### Features
 
 **NinjaOne PowerShell Execution** — A shared launcher, Windows runner, fetch/result workflows, and [coding-agent build prompt](shared/ninjaone/README.md) for recreating the complete execution path in your own workspace.

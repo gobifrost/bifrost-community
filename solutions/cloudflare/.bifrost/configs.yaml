@@ -1,0 +1,16 @@
+configs:
+  309ad783-5608-4250-8957-078f83c703f5:
+    id: 309ad783-5608-4250-8957-078f83c703f5
+    key: cloudflare_team_provider_roles_csv
+    type: string
+    required: false
+    description: Comma-separated Cloudflare account role names assigned to every active HaloPSA technician in the Provider Cloudflare account. Defaults to Administrator Read Only.
+    position: 0
+  1c14562f-fc29-4bc8-8d5b-970c6939ad38:
+    id: 1c14562f-fc29-4bc8-8d5b-970c6939ad38
+    key: cloudflare_team_role_presets_json
+    type: json
+    required: false
+    description: 'JSON object mapping HaloPSA team names to Cloudflare account role arrays for role_mode=teams grants. Replace the starter names and roles with your Halo teams and Cloudflare roles; use [] for teams that should grant no access. Super Administrator, Administrator, Billing and developer-platform roles are always refused.'
+    default: '{"First Contact Resolution":["Minimal Account Access","DNS Record Read","Zone Settings Read","Analytics"],"Sales":[],"Dispatch":[],"Project Managers":["Minimal Account Access","DNS Record Read","Zone Settings Read","Analytics"],"Project Engineers":["Minimal Account Access","DNS Record Read","Zone Settings Read","Analytics","DNS Record Admin","Cache Purge","Cloudflare Tunnel: Read","Zone Settings Admin","SSL/TLS Admin","Cache Admin","Firewall","DNSSEC Admin","Cloudflare Tunnel: Admin","Audit Logs Viewer"],"Field Engineers":["Minimal Account Access","DNS Record Read","Zone Settings Read","Analytics","DNS Record Admin","Cache Purge","Cloudflare Tunnel: Read"],"Account Managers":["Minimal Account Access","DNS Record Read","Zone Settings Read","Analytics"],"Administration":[],"Infrastructure":["Minimal Account Access","DNS Record Read","Zone Settings Read","Analytics","DNS Record Admin","Cache Purge","Cloudflare Tunnel: Read","Zone Settings Admin","SSL/TLS Admin","Cache Admin","Firewall","DNSSEC Admin","Cloudflare Tunnel: Admin","Audit Logs Viewer","Account Rulesets Admin","Cloudflare Zero Trust","Cloudflare Access","Cloudflare Gateway","Observability Read"],"Scoping Engineers":["Minimal Account Access","DNS Record Read","Zone Settings Read","Analytics"]}'
+    position: 1
