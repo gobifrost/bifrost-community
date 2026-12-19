@@ -1,0 +1,7 @@
+slug: cloudflare
+name: CloudFlare
+version: 0.1.0
+allow_outbound_access: false
+allow_inbound_access: false
+git_connected: false
+repo_subpath: solutions/cloudflare
